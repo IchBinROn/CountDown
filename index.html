@@ -5,71 +5,120 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Countdown</title>
     <style>
-        /* Modern reset & centering */
+        /* Modern reset, eliminating margins and pinning layout */
         body {
             font-family: "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk Text Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
             font-weight: 700;
             letter-spacing: -0.03em;
-            background-color: #0b132b; /* Deep Blue background */
-            color: #f4edd2;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
             margin: 0;
             padding: 20px;
             box-sizing: border-box;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+            /* Creative background: Deep blue mesh layered with shifting maroon gradients */
+            background-color: #050a18;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(92, 6, 34, 0.45) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(11, 19, 43, 0.9) 0px, transparent 70%),
+                radial-gradient(at 50% 50%, rgba(14, 26, 61, 0.5) 0px, transparent 80%);
+            overflow: hidden;
+        }
+
+        /* Abstract blurred accent orbs floating dynamically in the background */
+        body::before, body::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.6;
+        }
+        body::before {
+            width: 400px;
+            height: 400px;
+            background: #5c0622;
+            top: 20%;
+            left: 10%;
+        }
+        body::after {
+            width: 500px;
+            height: 500px;
+            background: #0b132b;
+            bottom: 10%;
+            right: 5%;
         }
 
         .container {
             text-align: center;
             width: 100%;
-            max-width: 800px;
+            max-width: 850px;
         }
 
-        /* Grid layout for the countdown boxes */
+        /* Structural Grid for Countdown Elements */
         .countdown {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
+            gap: 24px;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 680px) {
             .countdown {
                 grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
+                gap: 16px;
             }
         }
 
-        /* Maroon Card styling */
+        /* The Squircle Card Styling
+           Uses an advanced SVG smooth-corner mapping path as a CSS mask to form 
+           an authentic mathematical squircle, blending into layered maroon translucent gradients.
+        */
         .time-box {
-            background-color: #5c0622; /* Maroon */
-            padding: 35px 10px;
-            border-radius: 4px; /* Crisp, subtle rounding matches strong typography */
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            background: linear-gradient(135deg, rgba(92, 6, 34, 0.85) 0%, rgba(53, 3, 19, 0.95) 100%);
+            padding: 40px 10px;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
+            
+            /* Glassmorphism blur integration */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            
+            /* Complex outer shadows for organic depth */
+            box-shadow: 
+                0 4px 30px rgba(0, 0, 0, 0.4),
+                inset 0 1px 1px rgba(255, 255, 255, 0.15);
+            
+            /* Continuous curvature squircle masking */
+            mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 0,50 C 0,4 4,0 50,0 C 96,0 100,4 100,50 C 100,96 96,100 50,100 C 4,100 0,96 0,50 Z" fill="black"/></svg>');
+            mask-size: 100% 100%;
+            -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 0,50 C 0,4 4,0 50,0 C 96,0 100,4 100,50 C 100,96 96,100 50,100 C 4,100 0,96 0,50 Z" fill="black"/></svg>');
+            -webkit-mask-size: 100% 100%;
         }
 
-        /* Bold, massive numbers */
+        /* Bold, premium neon-grotesque numbers */
         .number {
-            font-size: clamp(3rem, 8vw, 5.5rem);
-            line-height: 0.9;
-            font-weight: 800; /* Extra bold weighting */
+            font-size: clamp(3.2rem, 8vw, 5.8rem);
+            line-height: 0.85;
+            font-weight: 800; 
             color: #ffffff;
-            font-variant-numeric: tabular-nums; /* Prevents text shifting */
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
         }
 
-        /* Small structural label text underneath */
+        /* Subdued, structural metadata label text */
         .label {
-            font-size: clamp(0.75rem, 2vw, 0.9rem);
+            font-size: clamp(0.75rem, 1.8vw, 0.85rem);
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.08em;
             color: #f4edd2;
-            opacity: 0.7;
-            margin-top: 15px;
+            opacity: 0.6;
+            margin-top: 18px;
         }
     </style>
 </head>
@@ -97,8 +146,8 @@
 </div>
 
 <script>
-    // Target: May 22, 2026 at 00:00:00 CEST (UTC+2)
-    const targetDate = new Date("2026-05-22T00:00:00+02:00").getTime();
+    // Target: May 22, 2026 at 00:00:00 Iran Time (UTC+03:30)
+    const targetDate = new Date("2026-05-22T00:00:00+03:30").getTime();
 
     function updateCountdown() {
         const now = new Date().getTime();
@@ -124,7 +173,6 @@
         document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
     }
 
-    // Run execution right away and lock the interval sequence
     updateCountdown();
     const interval = setInterval(updateCountdown, 1000);
 </script>
