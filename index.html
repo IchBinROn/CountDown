@@ -54,31 +54,27 @@
         .container {
             text-align: center;
             width: 100%;
-            max-width: 850px;
+            max-width: 750px; /* Snugger max-width now that there are 3 columns */
         }
 
-        /* Structural Grid for Countdown Elements */
+        /* Adjusted to a 3-column structural layout */
         .countdown {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 24px;
         }
 
-        @media (max-width: 680px) {
+        @media (max-width: 600px) {
             .countdown {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 16px;
+                gap: 14px;
             }
         }
 
-        /* The Squircle Card Styling
-           Uses an advanced SVG smooth-corner mapping path as a CSS mask to form 
-           an authentic mathematical squircle, blending into layered maroon translucent gradients.
-        */
+        /* The Squircle Card Styling */
         .time-box {
             position: relative;
             background: linear-gradient(135deg, rgba(92, 6, 34, 0.85) 0%, rgba(53, 3, 19, 0.95) 100%);
-            padding: 40px 10px;
+            padding: 45px 10px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -102,7 +98,7 @@
 
         /* Bold, premium neon-grotesque numbers */
         .number {
-            font-size: clamp(3.2rem, 8vw, 5.8rem);
+            font-size: clamp(3.2rem, 9vw, 6rem);
             line-height: 0.85;
             font-weight: 800; 
             color: #ffffff;
@@ -110,7 +106,7 @@
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
         }
 
-        /* Subdued, structural metadata label text */
+        /* Subdued structural label text */
         .label {
             font-size: clamp(0.75rem, 1.8vw, 0.85rem);
             font-weight: 600;
@@ -126,10 +122,6 @@
 
 <div class="container">
     <div class="countdown">
-        <div class="time-box">
-            <div class="number" id="days">00</div>
-            <div class="label">Days</div>
-        </div>
         <div class="time-box">
             <div class="number" id="hours">00</div>
             <div class="label">Hours</div>
@@ -154,7 +146,6 @@
         const difference = targetDate - now;
 
         if (difference <= 0) {
-            document.getElementById("days").innerText = "00";
             document.getElementById("hours").innerText = "00";
             document.getElementById("minutes").innerText = "00";
             document.getElementById("seconds").innerText = "00";
@@ -162,12 +153,11 @@
             return;
         }
 
-        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        // Total hours calculation completely bypasses the day grouping logic
+        const hours = Math.floor(difference / (1000 * 60 * 60));
         const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
         const seconds = Math.floor((difference % (1000 * 60)) / 1000);
 
-        document.getElementById("days").innerText = days.toString().padStart(2, '0');
         document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
         document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
         document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
